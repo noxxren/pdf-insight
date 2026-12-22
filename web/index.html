@@ -10,6 +10,16 @@
     <title>PDF Insight</title>
   </head>
   <body>
+    <script>
+      // Ustawia zapamiętany motyw, zanim strona się narysuje, żeby jasny nie mignął przed ciemnym.
+      try {
+        if (localStorage.getItem('pdf-insight-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (error) {
+        // Pamięć zablokowana: zostaje motyw jasny.
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
