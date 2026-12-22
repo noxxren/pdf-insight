@@ -38,7 +38,7 @@ Stany ekranu: pusty → czytanie → dokument albo błąd. Po błędzie można o
 | `web/src/lib/readPdf.ts` | Odczyt tekstu i sprawdzanie ukrytego tekstu w tle, jedyne miejsce z pdf.js |
 | `web/src/lib/hiddenText.ts` | Wykrywanie tekstu niewidocznego dla człowieka (pi-003) |
 | `web/src/components/Dropzone.tsx` | Przeciąganie i wybór pliku |
-| `web/src/components/DocumentPreview.tsx` | Wynik odczytu |
+| `web/src/components/ResultScreen.tsx` | Ekran po wgraniu pliku (od pi-004; wcześniej `DocumentPreview`) |
 | `web/src/components/Findings.tsx` | Zwijana lista ostrzeżeń lub błędów z licznikiem |
 | `web/src/components/PageText.tsx` | Strona jako nagłówki, akapity, listy i tabele |
 | `web/src/lib/layout.ts` | Dzieli tekst z pdf.js na akapity, nagłówki, listy i tabele (pi-003) |
