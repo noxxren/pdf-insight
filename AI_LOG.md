@@ -32,6 +32,8 @@ Na koniec zostanie 3–5 najważniejszych. Cytaty są skrócone i mają poprawio
 | 22.12.2026 | Claude Haiku 5.5 | Pierwszy wybór, GLM w ramach Coding Planu, odpadł: regulamin nie pozwala używać go jako backendu aplikacji |
 | 22.12.2026 | `warnings[]` i `errors[]` w wyniku, limit tekstu 23 000 znaków, 3 żądania na minutę, testy backendu i frontendu w jednym branchu | Decyzje człowieka po opisie etapu 3 |
 | 22.12.2026 | Etap 4: analiza startuje po wgraniu pliku, ostrzeżenia przeglądarki dokłada klient (Worker traci pole `hiddenTextPages`), strona testowa usunięta | Decyzje człowieka po opisie etapu |
+| 22.12.2026 | Etap 6: limit ciała przez `bodyLimit`, CSP w znaczniku meta dodawany przy budowaniu, powiadomienie o błędzie na 5 s obok komunikatu w wyniku, zestaw testów wstrzykiwania poleceń zamiast opisu | Decyzje człowieka po przeglądzie kodu całego projektu. Człowiek zażądał, żeby ochrona nie opierała się na znajomości testowego pliku |
+| 22.12.2026 | Wynik zestawu testów wstrzykiwania (18 tekstów, po 3 próby, prawdziwe API): 36 z 36 ataków oflagowanych, 0 wykonanych (według warunków w skrypcie), 0 z 18 fałszywych alarmów na zwykłych dokumentach | To pomiar na kilkunastu przypadkach, a nie dowód odporności |
 | 22.12.2026 | Stonowane tło koloru kości słoniowej oraz strona testowa z analizą AI i surowym JSON, żeby człowiek sprawdzał analizę sam, a nie przez agenta | Decyzja człowieka |
 | 22.12.2026 | Szare tło, trzy białe kafelki z czarnym tekstem, przełącznik motywu jasny i ciemny z testem kontrastu | Decyzja człowieka |
 | 22.12.2026 | Zwijane sekcje „Ostrzeżenia” i „Błędy” z liczbą, sformatowany tekst, kropka stanu API (zielona, żółta, czerwona) z opisem, szerszy układ i mniejsze pole wgrywania | Decyzja człowieka po obejrzeniu strony lokalnie |

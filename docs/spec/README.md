@@ -9,7 +9,8 @@ Krótki opis każdej funkcji: co robi, jak działa i dlaczego tak. Kolejność p
 | [pi-001](platform/pi-001-deploy-skeleton.md) | `platform` | Pusta aplikacja online | gotowe |
 | [pi-002](pdf/pi-002-pdf-reading.md) | `pdf` | Wgrywanie i odczyt PDF | gotowe |
 | [pi-003](ai/pi-003-ai-analysis.md) | `ai` | Analiza AI | gotowe |
-| [pi-004](result/pi-004-result-export.md) | `result` | Wynik i eksport | w toku |
+| [pi-004](result/pi-004-result-export.md) | `result` | Wynik i eksport | gotowe |
+| [pi-006](platform/pi-006-quality.md) | `platform` | Twardnienie i odporność na ataki | w toku |
 
 ## Zasady
 

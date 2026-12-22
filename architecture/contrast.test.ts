@@ -54,6 +54,7 @@ const PAIRS: [string, string, number][] = [
   ['button-bg', 'tile', AA_GRAPHIC],
   ['warning-bar', 'tint', AA_GRAPHIC],
   ['error-bar', 'tint', AA_GRAPHIC],
+  ['error-bar', 'tile', AA_GRAPHIC],
   ['muted', 'tile', AA_GRAPHIC],
 ];
 

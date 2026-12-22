@@ -1,6 +1,6 @@
 # pi-004: Wynik i eksport
 
-**Obszar:** result · **Wymagania:** F-05, F-06, F-07 (cały przepływ) · **Stan:** gotowe do przeglądu
+**Obszar:** result · **Wymagania:** F-05, F-06, F-07 (cały przepływ) · **Stan:** gotowe
 
 ## Cel
 
@@ -58,7 +58,7 @@ Komunikaty o limicie zapytań, odmowie modelu i za długim dokumencie są już w
 
 ## Gotowe, gdy
 
-- [ ] Na produkcji, w oknie prywatnym i bez instrukcji: wgranie testowej umowy daje podsumowanie i dane w mniej niż 30 s (lokalnie 16,3 s od wgrania do wyniku, po wdrożeniu do sprawdzenia)
+- [x] Na produkcji, w czystym oknie przeglądarki i bez instrukcji: wgranie testowej umowy dało podsumowanie i dane po 7,6 s analizy (około 8,6 s od wgrania), a pobrany JSON ma komplet pól i trzy ostrzeżenia (22.12.2026)
 - [x] Pobrany plik JSON przechodzi walidację schematem (test) i zawiera ostrzeżenia przeglądarki
 - [x] Każdy stan z tabeli został wywołany ręcznie, w tym błąd z ponowieniem bez ponownego wgrywania
 - [x] Informacja o wysyłce do AI jest widoczna przed wgraniem pliku

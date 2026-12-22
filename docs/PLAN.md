@@ -14,9 +14,9 @@
 | 1 | Pusta aplikacja online | `feature/pi-001-deploy-skeleton` | Demo na Pages dostaje odpowiedź od Workera, a CI wdraża obie części | gotowe |
 | 2 | Wgrywanie i odczyt PDF | `feature/pi-002-pdf-reading` | Aplikacja pokazuje tekst testowego PDF i wskazuje strony bez tekstu | gotowe |
 | 3 | Analiza AI | `feature/pi-003-ai-analysis` | Worker zwraca poprawny JSON dla testowego PDF i nie wykonuje poleceń z dokumentu | gotowe |
-| 4 | Wynik i eksport | `feature/pi-004-result-export` | Działa cały przepływ i wszystkie stany. **Komplet MUST** | w toku |
+| 4 | Wynik i eksport | `feature/pi-004-result-export` | Działa cały przepływ i wszystkie stany. **Komplet MUST** | gotowe |
 | 5 | Dodatki | `feature/pi-005-extras` | Historia analiz, skany, długie dokumenty | |
-| 6 | Jakość | `feature/pi-006-quality` | Testy, 360 px, klawiatura, przegląd bezpieczeństwa | |
+| 6 | Jakość | `feature/pi-006-quality` | Testy, 360 px, klawiatura, przegląd bezpieczeństwa | w toku |
 | 7 | Oddanie | `feature/pi-007-release-docs` | README, `AI_LOG.md`, omówienie kodu, sprawdzenie demo w oknie prywatnym | |
 
 Szczegóły każdej funkcji są w [docs/spec](spec/README.md).

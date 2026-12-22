@@ -5,21 +5,12 @@ import { errorResponse } from '../http';
 import { analyzeDocument } from '../services/analysisService';
 import type { AppEnv, Deps } from '../types';
 
-// Z zapasem na znaki specjalne w JSON. Większe ciało odrzucamy bez czytania.
-const MAX_BODY_SIZE = 200_000;
-
 export function createAnalyzeController(deps: Deps) {
   return async (c: Context<AppEnv>) => {
-    if (Number(c.req.header('content-length') ?? 0) > MAX_BODY_SIZE) {
-      return errorResponse(c, 'TEXT_TOO_LONG');
-    }
-
-    const raw = await c.req.text();
-    if (raw.length > MAX_BODY_SIZE) return errorResponse(c, 'TEXT_TOO_LONG');
-
+    // Rozmiar ciała sprawdził już bodyLimit w trasie.
     let body: unknown;
     try {
-      body = JSON.parse(raw);
+      body = JSON.parse(await c.req.text());
     } catch {
       return errorResponse(c, 'INVALID_REQUEST');
     }
