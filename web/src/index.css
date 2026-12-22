@@ -118,15 +118,6 @@ h1 {
   margin: 0.25rem 0 0;
 }
 
-/* Etykieta przy tytule strony testowej. */
-.badge {
-  padding: 0.15rem 0.6rem;
-  border: 2px solid var(--text);
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
 /* Kropka stanu API obok tytułu. Ciemny (w ciemnym motywie jasny) obrys daje kontrast z tłem. */
 .api-status {
   position: relative;
@@ -465,4 +456,67 @@ summary:focus-visible,
   margin: 0.75rem 0 0.5rem;
   font-size: 1.1rem;
   line-height: 1.7;
+}
+
+/* Informacja o wysyłce do AI zajmuje cały wiersz pola wgrywania. */
+.dropzone .notice {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+}
+
+.empty-state {
+  margin: 0.5rem 0 0;
+  text-align: center;
+}
+
+/* Sekcje wyniku analizy. */
+.result-section {
+  margin-top: 1.25rem;
+}
+
+.result-section h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.result-section h4 {
+  margin: 0.75rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.result-section ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--tint);
 }

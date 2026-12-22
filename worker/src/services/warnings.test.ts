@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  findWarnings,
-  hiddenTextWarnings,
-  instructionWarnings,
-  invisibleCharacterWarnings,
-} from './warnings';
+import { findWarnings, instructionWarnings, invisibleCharacterWarnings } from './warnings';
 
 const pln = (value: number) => ({ value, currency: 'PLN' });
 
@@ -101,15 +96,5 @@ describe('invisibleCharacterWarnings', () => {
 
   it('milczy, gdy nic nie usunięto', () => {
     expect(invisibleCharacterWarnings(0)).toEqual([]);
-  });
-});
-
-describe('hiddenTextWarnings', () => {
-  it('wskazuje strony z tekstem niewidocznym dla człowieka, bez powtórzeń i po kolei', () => {
-    expect(hiddenTextWarnings([4, 2, 4])).toEqual([{ code: 'HIDDEN_TEXT', detail: '2, 4' }]);
-  });
-
-  it('milczy, gdy takich stron nie ma', () => {
-    expect(hiddenTextWarnings([])).toEqual([]);
   });
 });

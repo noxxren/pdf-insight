@@ -11,16 +11,14 @@ export function warningMessage(warning: Warning): string {
       return `Z tekstu usunięto ${detail} niewidocznych znaków, które mogły ukrywać polecenia.`;
     case 'HIDDEN_TEXT':
       return `Strony z tekstem niewidocznym dla człowieka: ${detail}. Ten tekst jest w pliku, ale po jego otwarciu go nie zobaczysz. Przejrzyj te strony, zanim zaufasz wynikowi.`;
+    case 'HIDDEN_TEXT_UNCHECKED':
+      return 'Nie udało się sprawdzić, czy w pliku jest tekst niewidoczny dla człowieka. Brak ostrzeżenia nie oznacza, że takiego tekstu nie ma, więc przejrzyj dokument ręcznie.';
     case 'PAGES_WITHOUT_TEXT':
       return `Strony bez tekstu: ${detail}. To prawdopodobnie skany, więc ich treść nie została odczytana.`;
     case 'AMOUNT_NOT_IN_TEXT':
       return `Kwota ${detail} z wyniku nie występuje w tekście dokumentu. Sprawdź ją ręcznie.`;
   }
 }
-
-/** Ostrzeżenie widoczne od razu po wczytaniu pliku, gdy nie udało się sprawdzić tekstu niewidocznego. */
-export const HIDDEN_TEXT_UNCHECKED_MESSAGE =
-  'Nie udało się sprawdzić, czy w pliku jest tekst niewidoczny dla człowieka. Brak ostrzeżenia nie oznacza, że takiego tekstu nie ma, więc przejrzyj dokument ręcznie.';
 
 /** Polski opis wartości, której nie udało się odczytać. */
 export function fieldErrorMessage(error: FieldError): string {

@@ -8,13 +8,6 @@ export function invisibleCharacterWarnings(count: number): Warning[] {
   return count > 0 ? [{ code: 'INVISIBLE_CHARACTERS', detail: String(count) }] : [];
 }
 
-/** Ostrzeżenie o stronach z tekstem, którego człowiek nie widzi po otwarciu pliku. */
-export function hiddenTextWarnings(pages: number[]): Warning[] {
-  if (pages.length === 0) return [];
-  const unique = [...new Set(pages)].sort((a, b) => a - b);
-  return [{ code: 'HIDDEN_TEXT', detail: unique.join(', ') }];
-}
-
 /** Ostrzeżenie o poleceniu dla AI ukrytym w dokumencie. Decyzję podejmuje model, a kod ją tylko zapisuje. */
 export function instructionWarnings(found: boolean): Warning[] {
   return found ? [{ code: 'EMBEDDED_INSTRUCTION', detail: null }] : [];

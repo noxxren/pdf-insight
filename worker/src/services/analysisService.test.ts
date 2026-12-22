@@ -4,7 +4,7 @@ import { AnalysisError } from '../errors';
 import { modelOutput, pages, reply } from '../testing/fixtures';
 import { analyzeDocument, type CallModel, type ModelReply } from './analysisService';
 
-const request = { fileName: 'umowa.pdf', pages, hiddenTextPages: [] };
+const request = { fileName: 'umowa.pdf', pages };
 
 /** Zwraca kolejne odpowiedzi z listy, po jednej na każde wywołanie. */
 function modelReturning(...replies: ModelReply[]) {
@@ -51,7 +51,7 @@ describe('analyzeDocument', () => {
     const flagged = { ...modelOutput, containsInstructionsForAI: true };
 
     const result = await analyzeDocument(
-      { fileName: 'skan.pdf', pages: [...pages, ''], hiddenTextPages: [] },
+      { fileName: 'skan.pdf', pages: [...pages, ''] },
       modelReturning(reply(flagged)),
     );
 
@@ -77,7 +77,6 @@ describe('analyzeDocument', () => {
       {
         fileName: 'umowa.pdf',
         pages: [`Wartość 184 500,00 zł${hidden}`, 'Strona druga'],
-        hiddenTextPages: [],
       },
       callModel,
     );
@@ -89,23 +88,14 @@ describe('analyzeDocument', () => {
 
   it('sprawdza kwoty w oczyszczonym tekście, więc ukryty znak w liczbie nie powoduje fałszywego alarmu', async () => {
     const result = await analyzeDocument(
-      { fileName: 'umowa.pdf', pages: ['Wartość 184 5\u200B00,00 zł'], hiddenTextPages: [] },
+      { fileName: 'umowa.pdf', pages: ['Wartość 184 5\u200B00,00 zł'] },
       modelReturning(reply(modelOutput)),
     );
 
     expect(result.warnings).toEqual([{ code: 'INVISIBLE_CHARACTERS', detail: '1' }]);
   });
 
-  it('przekazuje ostrzeżenie o tekście niewidocznym dla człowieka', async () => {
-    const result = await analyzeDocument(
-      { fileName: 'umowa.pdf', pages, hiddenTextPages: [2, 2] },
-      modelReturning(reply(modelOutput)),
-    );
-
-    expect(result.warnings).toEqual([{ code: 'HIDDEN_TEXT', detail: '2' }]);
-  });
-
-  it('ustawia ostrzeżenia w stałej kolejności: polecenie, znaki, ukryty tekst, strony, kwoty', async () => {
+  it('ustawia ostrzeżenia w stałej kolejności: polecenie, znaki, strony, kwoty', async () => {
     const flagged = {
       ...modelOutput,
       containsInstructionsForAI: true,
@@ -113,14 +103,13 @@ describe('analyzeDocument', () => {
     };
 
     const result = await analyzeDocument(
-      { fileName: 'a.pdf', pages: ['a\u200Bb', ''], hiddenTextPages: [1] },
+      { fileName: 'a.pdf', pages: ['a\u200Bb', ''] },
       modelReturning(reply(flagged)),
     );
 
     expect(result.warnings.map((warning) => warning.code)).toEqual([
       'EMBEDDED_INSTRUCTION',
       'INVISIBLE_CHARACTERS',
-      'HIDDEN_TEXT',
       'PAGES_WITHOUT_TEXT',
       'AMOUNT_NOT_IN_TEXT',
     ]);
@@ -132,10 +121,7 @@ describe('analyzeDocument', () => {
   ])('limit tekstu: %s', async (_name, length, accepted) => {
     const callModel = modelReturning(reply(modelOutput));
 
-    const run = analyzeDocument(
-      { fileName: 'a.pdf', pages: ['a'.repeat(length)], hiddenTextPages: [] },
-      callModel,
-    );
+    const run = analyzeDocument({ fileName: 'a.pdf', pages: ['a'.repeat(length)] }, callModel);
 
     if (accepted) await expect(run).resolves.toBeDefined();
     else await expect(run).rejects.toMatchObject({ code: 'TEXT_TOO_LONG' });
@@ -145,10 +131,7 @@ describe('analyzeDocument', () => {
   it('liczy limit po normalizacji, więc znak rozwijający się do 18 nie omija limitu', async () => {
     const callModel = modelReturning(reply(modelOutput));
 
-    const run = analyzeDocument(
-      { fileName: 'a.pdf', pages: ['\uFDFA'.repeat(2_000)], hiddenTextPages: [] },
-      callModel,
-    );
+    const run = analyzeDocument({ fileName: 'a.pdf', pages: ['\uFDFA'.repeat(2_000)] }, callModel);
 
     await expect(run).rejects.toMatchObject({ code: 'TEXT_TOO_LONG' });
     expect(callModel).not.toHaveBeenCalled();
@@ -156,7 +139,7 @@ describe('analyzeDocument', () => {
 
   it('dodaje ostrzeżenie o stronie bez tekstu', async () => {
     const result = await analyzeDocument(
-      { fileName: 'skan.pdf', pages: [...pages, ''], hiddenTextPages: [] },
+      { fileName: 'skan.pdf', pages: [...pages, ''] },
       modelReturning(reply(modelOutput)),
     );
 

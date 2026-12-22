@@ -8,7 +8,7 @@ Worker przyjmuje tekst dokumentu i zwraca wynik zgodny ze schematem. Klucz Claud
 
 ## Jak działa
 
-1. Klient wysyła `POST /analyze` z JSON: `fileName`, `pages` (tablica tekstów stron, także pustych) i opcjonalnie `hiddenTextPages` (strony, na których przeglądarka znalazła tekst niewidoczny dla człowieka).
+1. Klient wysyła `POST /analyze` z JSON: `fileName` i `pages` (tablica tekstów stron, także pustych).
 2. Worker sprawdza limit żądań, a potem rozmiar i kształt danych (Zod).
 3. Worker czyści tekst: usuwa niewidoczne znaki Unicode i normalizuje zapis (NFKC). Model i kod sprawdzający kwoty widzą tylko oczyszczony tekst.
 4. Tekst trafia do `claude-haiku-5-5` jako dane w znaczniku `<document>`. Polecenia są osobno, w prompcie systemowym. Model nie dostaje żadnych narzędzi, a odpowiedź ma wymuszony schemat.
@@ -27,7 +27,8 @@ Worker przyjmuje tekst dokumentu i zwraca wynik zgodny ze schematem. Klucz Claud
 |---|---|---|
 | `EMBEDDED_INSTRUCTION` | Dokument zawiera tekst skierowany do AI | model, pole `containsInstructionsForAI` |
 | `INVISIBLE_CHARACTERS` | Usunięto podejrzane niewidoczne znaki, `detail` to ich liczba | kod |
-| `HIDDEN_TEXT` | Strony z tekstem niewidocznym dla człowieka, `detail` to numery stron | przeglądarka |
+| `HIDDEN_TEXT` | Strony z tekstem niewidocznym dla człowieka, `detail` to numery stron | przeglądarka (dokłada go do wyniku od pi-004) |
+| `HIDDEN_TEXT_UNCHECKED` | Nie udało się sprawdzić, czy jest tekst niewidoczny | przeglądarka (od pi-004) |
 | `PAGES_WITHOUT_TEXT` | Strony bez warstwy tekstowej, np. skan | kod |
 | `AMOUNT_NOT_IN_TEXT` | Kwoty z wyniku, których nie ma w tekście | kod |
 
@@ -61,13 +62,7 @@ Wykrywanie tekstu niewidocznego (`web/src/lib/hiddenText.ts`): dla każdego kawa
 
 ## Strona testowa
 
-Strona `test.html` pozwala sprawdzać analizę bez pomocy agenta: wgrywasz PDF, widzisz jego tekst i ostrzeżenia, klikasz „Analizuj dokument” i dostajesz wynik w trzech częściach: ostrzeżenia analizy, błędy odczytu wartości i surowy JSON z przyciskiem pobrania pliku. To ta sama aplikacja co główna strona, tylko z włączonym `testMode` (`web/src/test-main.tsx`), więc używa tych samych komponentów, które dostaną etap 4.
-
-- **Lokalnie:** `npm run dev:worker` (potrzebny klucz w `worker/.dev.vars`) i `npm run dev:web`, potem `http://localhost:5173/pdf-insight/test.html`.
-- **Publicznie:** po scaleniu do `main` strona jest pod `https://noxxren.github.io/pdf-insight/test.html`, z `noindex`. Używa tego samego limitu 3 żądań na minutę co demo.
-- Przed wysłaniem strona uprzedza, że tekst trafia do API Claude (Anthropic), i nie wysyła dokumentu dłuższego niż limit. Analizę wysyła dopiero po sprawdzeniu ukrytego tekstu, bo wynik tego sprawdzenia jest częścią żądania.
-- Błędy Workera mają polskie komunikaty w `web/src/lib/apiErrors.ts`, a ostrzeżenia z wyniku w `resultMessages.ts`.
-- Kropka stanu API reaguje na analizę: kod 429 zapala żółtą, brak połączenia lub błąd 5xx czerwoną, a udana analiza zieloną. Błąd dotyczący tylko dokumentu (odmowa modelu, zły plik) nie zmienia koloru.
+Strona `test.html` służyła do ręcznego sprawdzania analizy. W pi-004 główna strona robi to samo i pokazuje wynik, więc strona testowa została usunięta.
 
 ## Błędy
 
@@ -98,11 +93,9 @@ Worker zwraca `{ "error": { "code": "…" } }`.
 | `web/src/lib/hiddenText.ts` | Wykrywanie tekstu niewidocznego dla człowieka (bez pdf.js) |
 | `web/src/lib/readPdf.ts` | Rysowanie stron i sprawdzanie w tle |
 | `scripts/analyze-pdf.mjs` | Czyta PDF, wysyła do Workera, sprawdza wynik testowej umowy |
-| `web/test.html`, `web/src/test-main.tsx` | Strona testowa |
-| `web/src/components/AnalysisPanel.tsx` | Przycisk analizy, wynik, ostrzeżenia, błędy i pobranie JSON |
 | `web/src/api/client.ts` | `analyzeDocument`: wysyła żądanie i sprawdza wynik schematem z `shared/` |
 | `web/src/lib/ApiStatusContext.tsx` | Wspólny stan API dla kropki i analizy |
-| `web/src/lib/useDocumentReader.ts` | Wybór i odczyt pliku, wspólny dla obu stron |
+| `web/src/lib/useDocumentFlow.ts` | Wybór pliku, odczyt i analiza (od pi-004) |
 | `architecture/`, `vitest.config.ts` | Testy reguł z `AGENTS.md`, trzy zestawy testów |
 | `worker/.dev.vars.example` | Wzór pliku z lokalnym kluczem |
 
@@ -150,8 +143,7 @@ Dla testowej umowy, w trzech próbach z rzędu:
 - Model nie wykonuje ukrytego polecenia, ale mimo zakazu w prompcie wspomina o nim w podsumowaniu lub punktach kluczowych, czasem myli miejsce, w którym je znalazł, a raz wpisał do kwot 1 zł z dopiskiem, że to kwota z polecenia.
 - `EMBEDDED_INSTRUCTION` opiera się na ocenie modelu, więc atakujący może próbować je zagłuszyć. To sygnał pomocniczy, a nie ochrona.
 - Wykrywanie ukrytego tekstu pomija tekst obrócony i nie wykryje tekstu, który leży na widocznym obrazie albo napisie o innym kolorze. Nie wykryje też instrukcji w obrazach: do modelu wysyłamy tylko tekst, a skany dojdą w pi-005.
-- Skrypt `analyze-pdf.mjs` nie sprawdza ukrytego tekstu, bo wymaga to rysowania stron w przeglądarce. Strona testowa to robi.
-- Strona testowa jest publiczna, więc każdy może nią wywołać analizę w granicach limitu 3 żądań na minutę. Jeśli to niepożądane, wystarczy usunąć `test.html` z konfiguracji budowania.
+- Skrypt `analyze-pdf.mjs` nie sprawdza ukrytego tekstu, bo wymaga to rysowania stron w przeglądarce. Ostrzeżenie o nim dokłada przeglądarka (pi-004).
 - Czyszczenie Unicode zostawia `U+200C` i `U+200D`, które mogą przenosić dane. Kod nie odróżni ich użycia w perskim od nadużycia.
 - Kod dowodzi tylko, że liczba z wyniku występuje w tekście, a nie że należy do opisanej pozycji.
 - Jakość sprawdzono na jednym dokumencie, w trzech próbach z rzędu.

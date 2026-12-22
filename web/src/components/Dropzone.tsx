@@ -48,6 +48,9 @@ export function Dropzone({ disabled, onSelect }: Props) {
         onChange={handleChange}
       />
       <p className="hint">Jeden plik PDF, maksymalnie 10 MB</p>
+      <p className="hint notice">
+        Tekst dokumentu zostanie wysłany do API Claude (Anthropic) w celu analizy.
+      </p>
     </section>
   );
 }

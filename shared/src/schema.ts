@@ -42,6 +42,7 @@ export const WARNING_CODES = [
   'EMBEDDED_INSTRUCTION',
   'INVISIBLE_CHARACTERS',
   'HIDDEN_TEXT',
+  'HIDDEN_TEXT_UNCHECKED',
   'PAGES_WITHOUT_TEXT',
   'AMOUNT_NOT_IN_TEXT',
 ] as const;
@@ -89,17 +90,9 @@ export type Warning = z.infer<typeof warningSchema>;
 export type FieldError = z.infer<typeof fieldErrorSchema>;
 
 /** Żądanie do Workera. Tekst jest podzielony na strony, więc Worker sam widzi, które są puste. */
-export const analyzeRequestSchema = z
-  .object({
-    fileName: z.string().min(1).max(MAX_FILE_NAME_LENGTH),
-    pages: z.array(z.string()).min(1).max(MAX_PAGES),
-    // Numery stron (od 1), na których przeglądarka znalazła tekst niewidoczny dla człowieka.
-    hiddenTextPages: z.array(z.number().int().min(1)).max(MAX_PAGES).default([]),
-  })
-  .refine((request) => request.hiddenTextPages.every((page) => page <= request.pages.length), {
-    message: 'hiddenTextPages must point to existing pages',
-  });
+export const analyzeRequestSchema = z.object({
+  fileName: z.string().min(1).max(MAX_FILE_NAME_LENGTH),
+  pages: z.array(z.string()).min(1).max(MAX_PAGES),
+});
 
 export type AnalyzeRequest = z.infer<typeof analyzeRequestSchema>;
-/** Żądanie tak, jak wysyła je klient: `hiddenTextPages` może zostać pominięte. */
-export type AnalyzeRequestInput = z.input<typeof analyzeRequestSchema>;

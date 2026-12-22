@@ -56,7 +56,7 @@ describe('checkHealth', () => {
 });
 
 describe('analyzeDocument', () => {
-  const request = { fileName: 'umowa.pdf', pages: ['Tekst umowy'], hiddenTextPages: [] };
+  const request = { fileName: 'umowa.pdf', pages: ['Tekst umowy'] };
   const result = {
     document: {
       fileName: 'umowa.pdf',
