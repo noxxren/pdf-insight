@@ -1,0 +1,12 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "pdf-insight-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    // Sam origin, bez ścieżki /pdf-insight/. Lokalnie nadpisuje go skrypt "dev".
+    "ALLOWED_ORIGIN": "https://noxxren.github.io",
+  },
+}
