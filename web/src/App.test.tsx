@@ -309,6 +309,51 @@ describe('App: błędy analizy i ponowienie', () => {
   });
 });
 
+describe('App: powiadomienie o błędzie analizy', () => {
+  it('pokazuje błąd analizy w powiadomieniu obok komunikatu z przyciskiem ponowienia', async () => {
+    analyzeMock.mockRejectedValue(new ApiError(429, 'RATE_LIMITED'));
+    render(<App />);
+
+    await upload(pdfFile());
+
+    const toast = await screen.findByLabelText('Powiadomienie o błędzie');
+    expect(toast.textContent).toContain(API_ERROR_MESSAGES.RATE_LIMITED);
+    expect(screen.getByRole('button', { name: 'Spróbuj ponownie' })).toBeTruthy();
+  });
+
+  it('nie pokazuje powiadomienia, gdy analiza się udała', async () => {
+    await uploadAndFinish();
+
+    expect(screen.queryByLabelText('Powiadomienie o błędzie')).toBeNull();
+  });
+
+  it('pokazuje powiadomienie znowu, gdy ponowienie kończy się tym samym błędem', async () => {
+    const user = userEvent.setup();
+    analyzeMock.mockRejectedValue(new ApiError(503, 'AI_UNAVAILABLE'));
+    render(<App />);
+    await upload(pdfFile());
+    await user.click(await screen.findByRole('button', { name: 'Zamknij powiadomienie' }));
+    expect(screen.queryByLabelText('Powiadomienie o błędzie')).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Spróbuj ponownie' }));
+
+    expect(await screen.findByLabelText('Powiadomienie o błędzie')).toBeTruthy();
+  });
+
+  it('zdejmuje powiadomienie, gdy ponowienie się uda', async () => {
+    const user = userEvent.setup();
+    analyzeMock.mockRejectedValueOnce(new ApiError(503, 'AI_UNAVAILABLE'));
+    render(<App />);
+    await upload(pdfFile());
+    await screen.findByLabelText('Powiadomienie o błędzie');
+
+    await user.click(screen.getByRole('button', { name: 'Spróbuj ponownie' }));
+    await screen.findByText('Czas analizy', { exact: false });
+
+    expect(screen.queryByLabelText('Powiadomienie o błędzie')).toBeNull();
+  });
+});
+
 describe('App: kropka stanu API po analizie', () => {
   it('zmienia się na żółtą po przekroczeniu limitu zapytań', async () => {
     analyzeMock.mockRejectedValue(new ApiError(429, 'RATE_LIMITED'));
@@ -427,6 +472,16 @@ describe('App: błędy pliku', () => {
     expect((await screen.findByRole('alert')).textContent).toBe(ERROR_MESSAGES.NOT_PDF);
     expect(readPdfMock).not.toHaveBeenCalled();
     expect(analyzeMock).not.toHaveBeenCalled();
+  });
+
+  it('pokazuje błąd pliku także w powiadomieniu, a komunikat w stronie zostaje', async () => {
+    render(<App />);
+
+    await upload(pdfFile('udaje.pdf', 'to jest zwykły tekst'));
+
+    const toast = await screen.findByLabelText('Powiadomienie o błędzie');
+    expect(toast.textContent).toContain(ERROR_MESSAGES.NOT_PDF);
+    expect(screen.getByRole('alert').textContent).toBe(ERROR_MESSAGES.NOT_PDF);
   });
 
   it('odrzuca pusty plik', async () => {

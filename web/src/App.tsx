@@ -1,7 +1,9 @@
+import { useMemo } from 'react';
 import { ApiStatus } from './components/ApiStatus';
 import { Dropzone } from './components/Dropzone';
 import { ResultScreen } from './components/ResultScreen';
 import { ThemeToggle } from './components/ThemeToggle';
+import { Toast } from './components/Toast';
 import { ApiStatusProvider } from './lib/ApiStatusContext';
 import { ERROR_MESSAGES } from './lib/errors';
 import { useDocumentFlow } from './lib/useDocumentFlow';
@@ -9,8 +11,24 @@ import { useDocumentFlow } from './lib/useDocumentFlow';
 function Page() {
   const { state, select, retry } = useDocumentFlow();
 
+  // Błąd pliku albo analizy. Każdy nowy błąd to nowy obiekt, więc powiadomienie pokaże się od nowa.
+  const failure =
+    state.status === 'error'
+      ? state
+      : state.status === 'ready' && state.analysis.status === 'failed'
+        ? state.analysis
+        : null;
+  const notice = useMemo(
+    () =>
+      failure && {
+        message: failure.status === 'error' ? ERROR_MESSAGES[failure.code] : failure.message,
+      },
+    [failure],
+  );
+
   return (
     <main className="page">
+      <Toast notice={notice} />
       <header className="app-header">
         <div className="title-row">
           <h1>PDF Insight</h1>
