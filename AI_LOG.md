@@ -6,7 +6,7 @@ Dziennik prowadzony na bieżąco. Zapisujemy tylko to, co naprawdę się wydarzy
 
 | Narzędzie | Do czego |
 |---|---|
-| Claude Code (Claude Opus 5.6) | Analiza briefu, plan, dokumentacja, konfiguracja środowiska |
+| Claude Code (Claude Opus 5.6) | Analiza briefu, plan, dokumentacja, konfiguracja środowiska, kod i testy |
 
 W samej aplikacji dokumenty analizuje Claude Haiku 5.5 przez API.
 
@@ -30,6 +30,7 @@ Na koniec zostanie 3–5 najważniejszych. Cytaty są skrócone i mają poprawio
 |---|---|---|
 | 22.12.2026 | Backend na Cloudflare Workers, a nie na własnym VPS | AI porównało oba warianty |
 | 22.12.2026 | Claude Haiku 5.5 | Pierwszy wybór, GLM w ramach Coding Planu, odpadł: regulamin nie pozwala używać go jako backendu aplikacji |
+| 22.12.2026 | Krótka specyfikacja każdej funkcji w `docs/spec`, z numerem brancha | Pomysł człowieka, układ i wzór zaproponowało AI |
 
 ## Gdzie AI się pomyliło
 

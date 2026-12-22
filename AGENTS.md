@@ -1,6 +1,6 @@
 # AGENTS.md: PDF Insight
 
-Zasady dla każdego agenta AI i człowieka, który pracuje w tym repo. Zakres i kolejność prac opisuje [docs/PLAN.md](docs/PLAN.md), a historię pracy z AI [AI_LOG.md](AI_LOG.md).
+Zasady dla każdego agenta AI i człowieka, który pracuje w tym repo. Zakres i kolejność prac opisuje [docs/PLAN.md](docs/PLAN.md), poszczególne funkcje [docs/spec](docs/spec/README.md), a historię pracy z AI [AI_LOG.md](AI_LOG.md).
 
 ## Co budujemy
 
@@ -38,6 +38,7 @@ Kierunek zależności: `components` → `lib` i `api` → `shared`. Backend nie 
 4. **Nowa biblioteka** wymaga uzasadnienia i zgody.
 5. **API bibliotek sprawdzaj w aktualnej dokumentacji**, a nie z pamięci.
 6. **Pomyłki AI** i ich poprawki dopisuj na bieżąco do `AI_LOG.md`. Niczego tam nie zmyślaj.
+7. **Każdy branch z funkcją ma krótką specyfikację** w `docs/spec/[obszar]/pi-[NUMER]-[krotka-nazwa].md`. Powstaje przed kodem. Wzór i spis są w [docs/spec/README.md](docs/spec/README.md).
 
 ## Branche
 
@@ -82,4 +83,4 @@ Kierunek zależności: `components` → `lib` i `api` → `shared`. Backend nie 
 - Przechodzą: typy, lint, testy i build.
 - Zmiana działa w przeglądarce, także przy szerokości 360 px i z klawiatury.
 - W plikach do commita nie ma kluczy ani plików `.env` i `.dev.vars`.
-- `docs/PLAN.md` pokazuje aktualny stan.
+- `docs/PLAN.md` i specyfikacja z `docs/spec` pokazują aktualny stan.
