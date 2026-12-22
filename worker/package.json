@@ -1,0 +1,16 @@
+{
+  "name": "@pdf-insight/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --var ALLOWED_ORIGIN:http://localhost:5173",
+    "typecheck": "tsc",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "^5.0.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  }
+}
