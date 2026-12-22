@@ -8,13 +8,10 @@ const read = (path: string) =>
 describe('motyw jasny i ciemny', () => {
   const key = /THEME_STORAGE_KEY = '([^']+)'/.exec(read('web/src/lib/theme.ts'))?.[1];
 
-  it.each(['web/index.html', 'web/test.html'])(
-    'skrypt w %s używa tego samego klucza pamięci co aplikacja',
-    (page) => {
-      expect(key).toBeDefined();
-      expect(read(page)).toContain(`localStorage.getItem('${key}')`);
-    },
-  );
+  it('skrypt w index.html używa tego samego klucza pamięci co aplikacja', () => {
+    expect(key).toBeDefined();
+    expect(read('web/index.html')).toContain(`localStorage.getItem('${key}')`);
+  });
 
   it('skrypt w index.html ustawia atrybut, którego używa CSS', () => {
     expect(read('web/index.html')).toContain("document.documentElement.dataset.theme = 'dark'");

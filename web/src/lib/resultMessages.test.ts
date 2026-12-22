@@ -1,6 +1,6 @@
 import { WARNING_CODES } from '@pdf-insight/shared';
 import { describe, expect, it } from 'vitest';
-import { HIDDEN_TEXT_UNCHECKED_MESSAGE, fieldErrorMessage, warningMessage } from './resultMessages';
+import { fieldErrorMessage, warningMessage } from './resultMessages';
 
 describe('warningMessage', () => {
   it.each(WARNING_CODES)('ma polski opis dla kodu %s', (code) => {
@@ -31,9 +31,11 @@ describe('fieldErrorMessage', () => {
   });
 });
 
-describe('HIDDEN_TEXT_UNCHECKED_MESSAGE', () => {
+describe('warningMessage: nieudane sprawdzenie ukrytego tekstu', () => {
   it('mówi, że brak ostrzeżenia nie jest dowodem, i każe przejrzeć dokument', () => {
-    expect(HIDDEN_TEXT_UNCHECKED_MESSAGE).toContain('Brak ostrzeżenia nie oznacza');
-    expect(HIDDEN_TEXT_UNCHECKED_MESSAGE).toContain('przejrzyj dokument ręcznie');
+    const message = warningMessage({ code: 'HIDDEN_TEXT_UNCHECKED', detail: null });
+
+    expect(message).toContain('Brak ostrzeżenia nie oznacza');
+    expect(message).toContain('przejrzyj dokument ręcznie');
   });
 });
