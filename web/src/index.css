@@ -7,6 +7,7 @@
   --muted: #a8a8a8;
   --accent: #b9ff3b;
   --error: #ff8a80;
+  --warning: #ffd166;
   font-family: system-ui, sans-serif;
   line-height: 1.5;
 }
@@ -35,6 +36,63 @@ h1 {
 
 .lead {
   color: var(--muted);
+}
+
+.dropzone {
+  margin-bottom: 1.5rem;
+  padding: 2rem 1rem;
+  border: 2px dashed var(--border);
+  border-radius: 0.25rem;
+  text-align: center;
+}
+
+.dropzone-active {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+
+.hint,
+.reading {
+  color: var(--muted);
+}
+
+.error,
+.warning {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid;
+  background: var(--panel);
+}
+
+.error {
+  color: var(--error);
+}
+
+.warning {
+  color: var(--warning);
+}
+
+.panel {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+summary {
+  padding: 0.5rem 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.page-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .status {
@@ -78,7 +136,17 @@ button {
   cursor: pointer;
 }
 
-button:focus-visible {
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
+}
+
+.reading:empty {
+  margin: 0;
 }
