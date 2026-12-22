@@ -26,6 +26,8 @@ web/src/lib/          odczyt PDF, walidacja pliku, eksport, historia
 web/src/api/          jedyne miejsce, które wywołuje Workera
 worker/src/           route → controller → service
 shared/               schemat wyniku i kody błędów, używane po obu stronach
+architecture/        testy reguł z tego pliku, uruchamiane razem z resztą testów
+scripts/             narzędzia pomocnicze, np. sprawdzenie analizy na prawdziwym PDF-ie
 ```
 
 Kierunek zależności: `components` → `lib` i `api` → `shared`. Backend nie importuje z frontendu ani odwrotnie.
@@ -58,6 +60,7 @@ Kierunek zależności: `components` → `lib` i `api` → `shared`. Backend nie 
 - Worker zwraca **kod błędu**, a nie tekst. Polskie komunikaty są tylko we frontendzie.
 - Każdy stan interfejsu jest obsłużony: pusty, ładowanie, wynik, błąd z ponowieniem.
 - Komunikaty po polsku. Klucze JSON po angielsku, wartości w języku dokumentu.
+- Kolory są zmiennymi w `web/src/index.css`, osobno dla motywu jasnego i ciemnego. Test kontrastu pilnuje ich zgodności z WCAG AA, więc po zmianie koloru uruchom testy.
 
 ## Bezpieczeństwo
 
@@ -76,7 +79,8 @@ Kierunek zależności: `components` → `lib` i `api` → `shared`. Backend nie 
 - Odpowiedź przechodzi przez schemat po stronie API i jeszcze raz przez Zod.
 - Błędna odpowiedź: jedna ponowna próba, potem komunikat błędu.
 - Odpowiedź czytamy tylko po poprawnym zakończeniu. Odmowa i ucięcie to osobne błędy.
-- Wątpliwości pokazujemy użytkownikowi, np. strony bez warstwy tekstowej, zamiast je ukrywać.
+- Wątpliwości pokazujemy użytkownikowi, np. strony bez warstwy tekstowej, tekst niewidoczny dla człowieka albo polecenie dla AI w dokumencie, zamiast je ukrywać.
+- Tekst z PDF czyścimy z niewidocznych znaków Unicode, zanim zobaczy go model.
 
 ## Zanim powiesz „gotowe”
 

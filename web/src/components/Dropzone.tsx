@@ -29,7 +29,7 @@ export function Dropzone({ disabled, onSelect }: Props) {
 
   return (
     <section
-      className={isDragging ? 'dropzone dropzone-active' : 'dropzone'}
+      className={isDragging ? 'tile dropzone dropzone-active' : 'tile dropzone'}
       aria-label="Wgrywanie pliku"
       onDragOver={handleDragOver}
       onDragLeave={() => setIsDragging(false)}

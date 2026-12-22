@@ -12,8 +12,8 @@
 |---|---|---|---|---|
 | 0 | Konta, sekrety, zasady, plan | `feature/pi-000-project-setup` | Repo podpięte, sekrety dodane, dokumenty zatwierdzone | gotowe |
 | 1 | Pusta aplikacja online | `feature/pi-001-deploy-skeleton` | Demo na Pages dostaje odpowiedź od Workera, a CI wdraża obie części | gotowe |
-| 2 | Wgrywanie i odczyt PDF | `feature/pi-002-pdf-reading` | Aplikacja pokazuje tekst testowego PDF i wskazuje strony bez tekstu | w toku |
-| 3 | Analiza AI | `feature/pi-003-ai-analysis` | Worker zwraca poprawny JSON dla testowego PDF i nie wykonuje poleceń z dokumentu | |
+| 2 | Wgrywanie i odczyt PDF | `feature/pi-002-pdf-reading` | Aplikacja pokazuje tekst testowego PDF i wskazuje strony bez tekstu | gotowe |
+| 3 | Analiza AI | `feature/pi-003-ai-analysis` | Worker zwraca poprawny JSON dla testowego PDF i nie wykonuje poleceń z dokumentu | w toku |
 | 4 | Wynik i eksport | `feature/pi-004-result-export` | Działa cały przepływ i wszystkie stany. **Komplet MUST** | |
 | 5 | Dodatki | `feature/pi-005-extras` | Historia analiz, skany, długie dokumenty | |
 | 6 | Jakość | `feature/pi-006-quality` | Testy, 360 px, klawiatura, przegląd bezpieczeństwa | |
@@ -55,7 +55,7 @@ Struktura z briefu. Pola wolno dodawać, nie wolno usuwać.
 
 `fileName` i `pages` uzupełnia aplikacja, bo zna je na pewno. Resztę podaje model.
 
-**Propozycja dodatkowego pola:** `warnings[]`, np. „Strona 11 nie ma warstwy tekstowej”.
+**Pola dodane do briefu:** `warnings[]` (wątpliwości, np. „Strona 11 nie ma warstwy tekstowej”) i `errors[]` (wartości, których nie udało się odczytać). Oba liczy kod, a nie model. Szczegóły w [specyfikacji pi-003](spec/ai/pi-003-ai-analysis.md).
 
 ## Decyzje
 
@@ -72,7 +72,7 @@ Struktura z briefu. Pola wolno dodawać, nie wolno usuwać.
 
 | Ryzyko | Co robimy |
 |---|---|
-| Polecenia ukryte w treści PDF | Tekst jako dane, brak narzędzi, schemat, test na dokumencie z takim poleceniem |
+| Polecenia ukryte w treści PDF | Tekst jako dane, brak narzędzi, schemat, czyszczenie znaków Unicode, wykrywanie tekstu niewidocznego, ostrzeżenie `EMBEDDED_INSTRUCTION`, test na dokumencie z takim poleceniem |
 | Model podaje błędną kwotę | Sprawdzenie, czy kwota występuje w tekście, i ostrzeżenie w wyniku |
 | Ktoś nadużyje publicznego API | Limit żądań i rozmiaru w Workerze, limit wydatków na koncie AI |
 | Analiza dłuższa niż 30 sekund | Pomiar od etapu 3, dobór ustawień modelu |

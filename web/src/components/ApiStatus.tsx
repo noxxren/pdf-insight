@@ -1,47 +1,49 @@
-import { useEffect, useState } from 'react';
-import { checkHealth } from '../api/client';
+import { useId } from 'react';
+import { useApiStatusContext } from '../lib/ApiStatusContext';
+import type { ApiStatus as Status } from '../lib/useApiStatus';
 
-type Status = 'loading' | 'ok' | 'error';
-
-const MESSAGES: Record<Status, string> = {
-  loading: 'Łączę z API…',
-  ok: 'API działa',
-  error: 'Brak połączenia z API',
+const INFO: Record<Status, { label: string; description: string }> = {
+  checking: {
+    label: 'Sprawdzam połączenie z API',
+    description: 'Szara kropka: sprawdzam, czy serwer odpowiada.',
+  },
+  ok: {
+    label: 'API działa',
+    description: 'Zielona kropka: serwer odpowiada i można analizować dokumenty.',
+  },
+  'rate-limited': {
+    label: 'Przekroczono limit zapytań',
+    description:
+      'Żółta kropka: przekroczono limit zapytań (3 na minutę). Poczekaj chwilę, a potem kliknij kropkę, aby sprawdzić ponownie.',
+  },
+  error: {
+    label: 'Błąd serwera',
+    description:
+      'Czerwona kropka: serwer nie odpowiada albo zwrócił błąd. Kliknij kropkę, aby sprawdzić ponownie.',
+  },
 };
 
+/** Kropka obok tytułu: kolor mówi o stanie API, a opis pojawia się po najechaniu albo ustawieniu fokusu. */
 export function ApiStatus() {
-  const [status, setStatus] = useState<Status>('loading');
-  const [attempt, setAttempt] = useState(1);
-
-  // Uruchamia się po pokazaniu komponentu i po każdej zmianie "attempt".
-  useEffect(() => {
-    const controller = new AbortController();
-
-    checkHealth(controller.signal)
-      .then(() => setStatus('ok'))
-      .catch(() => {
-        if (!controller.signal.aborted) setStatus('error');
-      });
-
-    // Sprzątanie: przerywa zapytanie, gdy komponent znika lub zaczyna się nowa próba.
-    return () => controller.abort();
-  }, [attempt]);
-
-  function retry() {
-    setStatus('loading');
-    setAttempt(attempt + 1);
-  }
+  const { status, recheck } = useApiStatusContext();
+  const tooltipId = useId();
+  const { label, description } = INFO[status];
 
   return (
-    <section className="status">
-      <p role="status" className={`status-text status-${status}`}>
-        {MESSAGES[status]}
-      </p>
-      {status === 'error' && (
-        <button type="button" onClick={retry}>
-          Spróbuj ponownie
-        </button>
-      )}
-    </section>
+    <span className="api-status">
+      <button
+        type="button"
+        className={`api-dot api-dot-${status}`}
+        aria-label={label}
+        aria-describedby={tooltipId}
+        onClick={recheck}
+      />
+      <span role="tooltip" id={tooltipId} className="api-tooltip">
+        {description}
+      </span>
+      <span role="status" className="sr-only">
+        {label}
+      </span>
+    </span>
   );
 }

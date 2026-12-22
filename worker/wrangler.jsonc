@@ -9,4 +9,17 @@
     // Sam origin, bez ścieżki /pdf-insight/. Lokalnie nadpisuje go skrypt "dev".
     "ALLOWED_ORIGIN": "https://noxxren.github.io",
   },
+  // Wdrożenie zatrzyma się, jeśli w Cloudflare nie ma klucza Claude.
+  // Lokalnie klucz jest w worker/.dev.vars, a na produkcji w sekretach Workera.
+  "secrets": {
+    "required": ["ANTHROPIC_API_KEY"],
+  },
+  // 3 żądania na minutę z jednego adresu IP. Cloudflare dopuszcza okresy 10 i 60 sekund.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 3, "period": 60 },
+    },
+  ],
 }
