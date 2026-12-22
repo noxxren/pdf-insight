@@ -126,22 +126,6 @@ describe('analysisResultSchema', () => {
   });
 });
 
-describe('analyzeRequestSchema: strony z ukrytym tekstem', () => {
-  const base = { fileName: 'a.pdf', pages: ['x', 'y'] };
-
-  it('domyślnie nie ma takich stron', () => {
-    expect(analyzeRequestSchema.parse(base).hiddenTextPages).toEqual([]);
-  });
-
-  it('przyjmuje numery istniejących stron', () => {
-    expect(analyzeRequestSchema.safeParse({ ...base, hiddenTextPages: [1, 2] }).success).toBe(true);
-  });
-
-  it.each([[[3]], [[0]], [[1.5]], [['1']]])('odrzuca numery %j', (hiddenTextPages) => {
-    expect(analyzeRequestSchema.safeParse({ ...base, hiddenTextPages }).success).toBe(false);
-  });
-});
-
 describe('analyzeRequestSchema', () => {
   it('przyjmuje nazwę pliku i strony', () => {
     expect(

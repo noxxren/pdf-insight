@@ -67,10 +67,6 @@ describe('POST /analyze', () => {
       ['brak nazwy pliku', { pages }],
       ['strony nie są tekstem', { fileName: 'a.pdf', pages: [1, 2] }],
       ['pusta wartość', 'null'],
-      [
-        'strona z ukrytym tekstem poza dokumentem',
-        { fileName: 'a.pdf', pages, hiddenTextPages: [9] },
-      ],
     ])('zwraca 400 INVALID_REQUEST: %s', async (_name, body) => {
       const { post, callModel } = setup();
 
@@ -80,6 +76,14 @@ describe('POST /analyze', () => {
       expect(await errorCode(response)).toBe('INVALID_REQUEST');
       expect(callModel).not.toHaveBeenCalled();
     });
+  });
+
+  it('ignoruje pole hiddenTextPages ze starej wersji klienta', async () => {
+    const { post } = setup();
+
+    const response = await post({ ...validBody, hiddenTextPages: [1] });
+
+    expect(response.status).toBe(200);
   });
 
   describe('limity rozmiaru', () => {

@@ -2,7 +2,7 @@ import {
   analysisResultSchema,
   errorResponseSchema,
   type AnalysisResult,
-  type AnalyzeRequestInput,
+  type AnalyzeRequest,
   type ErrorCode,
 } from '@pdf-insight/shared';
 
@@ -38,7 +38,7 @@ export async function checkHealth(signal: AbortSignal): Promise<void> {
 
 /** Wysyła tekst dokumentu do analizy i zwraca wynik sprawdzony tym samym schematem co w Workerze. */
 export async function analyzeDocument(
-  request: AnalyzeRequestInput,
+  request: AnalyzeRequest,
   signal: AbortSignal,
 ): Promise<AnalysisResult> {
   const response = await fetch(`${API_URL}/analyze`, {

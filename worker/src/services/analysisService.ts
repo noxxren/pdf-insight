@@ -10,12 +10,7 @@ import { AnalysisError } from '../errors';
 import { buildDocumentMessage } from './prompt';
 import { sanitizePages, type Sanitized } from './sanitize';
 import { cleanValues } from './values';
-import {
-  findWarnings,
-  hiddenTextWarnings,
-  instructionWarnings,
-  invisibleCharacterWarnings,
-} from './warnings';
+import { findWarnings, instructionWarnings, invisibleCharacterWarnings } from './warnings';
 
 /** Odpowiedź modelu w najprostszej postaci: powód zakończenia i tekst. */
 export type ModelReply = { stopReason: string | null; text: string };
@@ -64,7 +59,6 @@ function buildResult(
     warnings: [
       ...instructionWarnings(output.containsInstructionsForAI),
       ...invisibleCharacterWarnings(sanitized.suspiciousCount),
-      ...hiddenTextWarnings(request.hiddenTextPages),
       ...findWarnings(sanitized.pages, values.amounts),
     ],
     errors: values.errors,
