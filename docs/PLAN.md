@@ -2,7 +2,7 @@
 
 **Cel:** osoba z zewnątrz otwiera demo, wgrywa własny PDF, w mniej niż 30 sekund widzi podsumowanie i dane, a potem pobiera JSON zgodny ze schematem.
 
-**Adresy (planowane):**
+**Adresy:**
 - Demo: `https://noxxren.github.io/pdf-insight/`
 - API: `https://pdf-insight-api.rafal-krukowski-dev.workers.dev`
 
@@ -11,13 +11,15 @@
 | Etap | Zakres | Branch | Gotowe, gdy | Stan |
 |---|---|---|---|---|
 | 0 | Konta, sekrety, zasady, plan | `feature/pi-000-project-setup` | Repo podpięte, sekrety dodane, dokumenty zatwierdzone | gotowe |
-| 1 | Pusta aplikacja online | `feature/pi-001-deploy-skeleton` | Demo na Pages dostaje odpowiedź od Workera, a CI wdraża obie części | w toku |
-| 2 | Wgrywanie i odczyt PDF | `feature/pi-002-pdf-reading` | Aplikacja pokazuje tekst testowego PDF i wskazuje strony bez tekstu | |
+| 1 | Pusta aplikacja online | `feature/pi-001-deploy-skeleton` | Demo na Pages dostaje odpowiedź od Workera, a CI wdraża obie części | gotowe |
+| 2 | Wgrywanie i odczyt PDF | `feature/pi-002-pdf-reading` | Aplikacja pokazuje tekst testowego PDF i wskazuje strony bez tekstu | w toku |
 | 3 | Analiza AI | `feature/pi-003-ai-analysis` | Worker zwraca poprawny JSON dla testowego PDF i nie wykonuje poleceń z dokumentu | |
 | 4 | Wynik i eksport | `feature/pi-004-result-export` | Działa cały przepływ i wszystkie stany. **Komplet MUST** | |
 | 5 | Dodatki | `feature/pi-005-extras` | Historia analiz, skany, długie dokumenty | |
 | 6 | Jakość | `feature/pi-006-quality` | Testy, 360 px, klawiatura, przegląd bezpieczeństwa | |
 | 7 | Oddanie | `feature/pi-007-release-docs` | README, `AI_LOG.md`, omówienie kodu, sprawdzenie demo w oknie prywatnym | |
+
+Szczegóły każdej funkcji są w [docs/spec](spec/README.md).
 
 Lista nie jest zamknięta: kolejne branche dostają numery od `pi-008`.
 
