@@ -1,6 +1,7 @@
 import { analysisResultSchema, errorResponseSchema } from '@pdf-insight/shared';
 import { describe, expect, it, vi } from 'vitest';
 import { createApp } from './index';
+import { MAX_BODY_SIZE } from './routes/analyze';
 import type { ModelReply } from './services/analysisService';
 import { allowedOrigin, createEnv, modelOutput, pages, reply } from './testing/fixtures';
 import type { Env } from './types';
@@ -26,10 +27,31 @@ function setup({ replies = [reply(modelOutput)], env }: Options = {}) {
       environment,
     );
 
-  return { post, callModel, createCallModel };
+  return { post, callModel, createCallModel, app, environment };
 }
 
 const validBody = { fileName: 'umowa.pdf', pages };
+
+/** Żądanie wysyłane strumieniem kawałków po 10 000 bajtów, więc bez nagłówka Content-Length. */
+function chunkedPost(totalBytes: number): RequestInit {
+  const chunk = new Uint8Array(10_000).fill(97);
+  let sent = 0;
+  const body = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      const size = Math.min(chunk.length, totalBytes - sent);
+      if (size === 0) return controller.close();
+      controller.enqueue(chunk.subarray(0, size));
+      sent += size;
+    },
+  });
+  return {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: allowedOrigin },
+    body,
+    // Node wymaga tej opcji przy ciele będącym strumieniem.
+    duplex: 'half',
+  } as RequestInit;
+}
 
 async function errorCode(response: Response) {
   return errorResponseSchema.parse(await response.json()).error.code;
@@ -123,6 +145,25 @@ describe('POST /analyze', () => {
 
       expect(response.status).toBe(413);
       expect(callModel).not.toHaveBeenCalled();
+    });
+
+    it('odrzuca zbyt duże ciało także bez nagłówka Content-Length', async () => {
+      const { app, callModel, environment } = setup();
+
+      const response = await app.request('/analyze', chunkedPost(MAX_BODY_SIZE + 1), environment);
+
+      expect(response.status).toBe(413);
+      expect(await errorCode(response)).toBe('TEXT_TOO_LONG');
+      expect(callModel).not.toHaveBeenCalled();
+    });
+
+    it('nie odrzuca ciała równego limitowi, nawet bez nagłówka Content-Length', async () => {
+      const { app, environment } = setup();
+
+      const response = await app.request('/analyze', chunkedPost(MAX_BODY_SIZE), environment);
+
+      // Treść nie jest poprawnym JSON, ale rozmiar mieści się w limicie.
+      expect(response.status).toBe(400);
     });
   });
 
