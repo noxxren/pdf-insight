@@ -7,7 +7,8 @@ Krótki opis każdej funkcji: co robi, jak działa i dlaczego tak. Kolejność p
 | Numer | Obszar | Funkcja | Stan |
 |---|---|---|---|
 | [pi-001](platform/pi-001-deploy-skeleton.md) | `platform` | Pusta aplikacja online | gotowe |
-| [pi-002](pdf/pi-002-pdf-reading.md) | `pdf` | Wgrywanie i odczyt PDF | w toku |
+| [pi-002](pdf/pi-002-pdf-reading.md) | `pdf` | Wgrywanie i odczyt PDF | gotowe |
+| [pi-003](ai/pi-003-ai-analysis.md) | `ai` | Analiza AI | w toku |
 
 ## Zasady
 

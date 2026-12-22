@@ -9,8 +9,8 @@ Strona i API działają publicznie, zanim powstanie właściwa funkcja. Problemy
 ## Jak działa
 
 1. Strona na GitHub Pages pyta Workera o `GET /health`.
-2. Worker odpowiada `{ "status": "ok" }`, a strona pokazuje „API działa”.
-3. Przy błędzie pojawia się komunikat i przycisk „Spróbuj ponownie”.
+2. Worker odpowiada `{ "status": "ok" }`.
+3. Stan API pokazuje kropka obok tytułu (zmiana w pi-003): zielona i pulsująca, gdy API działa, żółta po kodzie 429 (przekroczony limit zapytań), czerwona przy każdym innym błędzie, szara podczas sprawdzania. Opis znaczenia koloru pojawia się po najechaniu albo ustawieniu fokusu. Kliknięcie kropki sprawdza połączenie ponownie, a bez kliknięcia strona sprawdza je co 60 s. Puls wyłącza się przy ustawieniu systemu „ogranicz animacje”.
 
 Pull request uruchamia lint, typy, testy i build. Po scaleniu do `main` te same kontrole poprzedzają wdrożenie Workera, a potem strony.
 
@@ -19,7 +19,8 @@ Pull request uruchamia lint, typy, testy i build. Po scaleniu do `main` te same 
 | Plik | Rola |
 |---|---|
 | `web/src/api/client.ts` | Jedyne miejsce z zapytaniami do API |
-| `web/src/components/ApiStatus.tsx` | Stan połączenia i ponowienie |
+| `web/src/components/ApiStatus.tsx` | Kropka stanu API z opisem |
+| `web/src/lib/useApiStatus.ts` | Sprawdzanie połączenia co minutę i zamiana kodu odpowiedzi na stan |
 | `worker/src/index.ts` | Adres `/health` i CORS |
 | `worker/wrangler.jsonc` | Nazwa Workera i dozwolona domena |
 | `.github/workflows/ci.yml` | Kontrole i wdrożenie |
